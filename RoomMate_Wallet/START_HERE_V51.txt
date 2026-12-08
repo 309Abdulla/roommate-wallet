@@ -1,0 +1,13 @@
+ROOMMATE WALLET V5.1 — Interaction Design semester project
+
+QUICK START (local demo)
+1. Back up your V5 folder. Browser data is not inside that folder: in Chrome DevTools > Application > Local Storage > http://127.0.0.1:5500, copy the rmwallet-v1 value into a private text file as a backup. Do not share it.
+2. If you already use Live Server, copy the new website/ files over the old website/ folder (keep the original path and the same Live Server origin/port). Start Live Server and visit the exact original URL. Do not reset demo data or clear site storage. Choose Continue local demo on the new login page. V5.1 reads the original rmwallet-v1 storage key. Changing host, port, browser profile or file URL changes the storage area; it does not automatically move existing records.
+3. For a fresh demo, extract the ZIP and open Open_RoomMate_Wallet.html, or open website/index.html using Live Server. This portable file is for the local demo; hosting the website/ folder is needed for PWA and online account features.
+4. Local Node server: in this project folder run `node server.mjs` then visit http://localhost:8787. This uses a different storage origin than Live Server and does not automatically show your old records. The Node server is intentionally loopback-only.
+
+V5.1 changes: partial/full repayments, overpayment validation, payment date/method/notes, history reversal, Undo in local mode, profile name/language/theme/avatar, clear Work to Afford inputs, sign-in screen, private account data, shared household invitations and revision-checked cloud sync.
+
+ONLINE SETUP: read FIREBASE_SETUP_V51.md. No live Firebase project, hosting deployment or OpenAI key is included. Do not enter real financial data until live access-control, account switching and two-device tests pass. No real money is transferred.
+
+DOCUMENTATION: Version_51_Project_Addendum.pdf is the latest academic addendum. Prior reports, screenshots and use cases are retained for design history. V51_Browser_Test_Results.txt and tests/ contain the local test evidence. The manual V5 test results were 27 passed, 1 partial, 1 failed, and remaining tests not completed. V5.1 retests are separate. Direct competitor usability testing and team details are still needed before academic submission.

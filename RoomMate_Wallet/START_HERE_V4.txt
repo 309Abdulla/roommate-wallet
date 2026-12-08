@@ -1,0 +1,1 @@
+Open Open_RoomMate_Wallet.html in a browser. Use Wallet Chat at bottom right. The assistant reads local records; household chat is a local simulation, not real messaging. No API or installation is required. Previous documentation remains in this archive.

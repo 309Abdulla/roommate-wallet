@@ -1,0 +1,11 @@
+Personal income updates balance; reload persistence not verified (browser navigation blocked).
+Personal transaction search and edit passed.
+Personal CSV export passed.
+Forecast includes scheduled payments; scenario purchase reduces projected balance by correct amount.
+Work-to-afford calculation passed.
+Manual currency conversion passed.
+Scheduled one-time payment posts to personal ledger and removes schedule.
+Personal budget and overspending warning passed.
+Shared expense preserves independent personal cash and balanced debts.
+Clear personal records leaves household data intact.
+Mobile dashboard no horizontal page overflow.

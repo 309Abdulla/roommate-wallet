@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function auth() { return request.auth != null; }
+  function member(room) { return auth() && request.auth.uid in get(/databases/$(database)/documents/rooms51/$(room)).data.members; }
+  function activeRoom(room) { return !get(/databases/$(database)/documents/rooms51/$(room)).data.get('archived', false); }
+  function active(data) { return data.get('archived', false) == false; }
+  function memberListOK() { return request.resource.data.members is list && request.resource.data.members.size() <= 30 && request.resource.data.members.size() == request.resource.data.members.toSet().size() && resource.data.owner in request.resource.data.members; }
+  function payloadOK() { return request.resource.data.payload is string && request.resource.data.payload.size() <= 400000 && request.resource.data.rev is int && request.resource.data.updated == request.time; }
+  match /wallets51/{uid} {
+   allow read: if auth() && request.auth.uid == uid;
+   allow create: if auth() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['payload','rev','updated']) && payloadOK() && request.resource.data.rev == 0;
+   allow update: if auth() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['payload','rev','updated']) && payloadOK() && request.resource.data.rev == resource.data.rev + 1;
+  }
+  match /rooms51/{room} {
+   allow read: if auth() && request.auth.uid in resource.data.members;
+   allow create: if auth() && request.resource.data.keys().hasOnly(['owner','members','payload','rev','updated']) && request.resource.data.owner == request.auth.uid && request.resource.data.members == [request.auth.uid] && payloadOK() && request.resource.data.rev == 0;
+   allow update: if auth() && request.auth.uid in resource.data.members && (
+    (active(resource.data) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['payload','rev','updated']) && payloadOK() && request.resource.data.rev == resource.data.rev + 1) ||
+    (active(resource.data) && resource.data.owner == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members']) && memberListOK()) ||
+    (resource.data.owner != request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members']) && memberListOK() && request.resource.data.members == resource.data.members.removeAll([request.auth.uid])) ||
+    (resource.data.owner == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['archived','rev','updated']) && request.resource.data.archived is bool && request.resource.data.archived != resource.data.get('archived', false) && request.resource.data.rev == resource.data.rev + 1 && request.resource.data.updated == request.time)
+   );
+   match /messages/{message} {
+    allow read: if member(room);
+    allow create: if member(room) && activeRoom(room) && request.resource.data.keys().hasOnly(['uid','name','text','created']) && request.resource.data.uid == request.auth.uid && request.resource.data.name is string && request.resource.data.name.size() <= 60 && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500 && request.resource.data.created == request.time;
+   }
+  }
+  match /users/{uid} { allow read: if auth() && request.auth.uid == uid; }
+  match /rooms/{room} {
+   allow read: if auth() && request.auth.uid in resource.data.members;
+   match /messages/{message} { allow read: if auth() && request.auth.uid in get(/databases/$(database)/documents/rooms/$(room)).data.members; }
+  }
+ }
+}

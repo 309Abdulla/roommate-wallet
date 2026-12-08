@@ -1,0 +1,3 @@
+Chromium, 3 December 2026. Injected local HTML/CSS/JS into browser page; navigation blocked by policy.
+PASS: add expense, live 300/3 split preview, amount update from 12400 to 12700 CZK, undo back to 12400, repayment recording, group creation, mobile width 390 px, no JavaScript errors after fix.
+NOT TESTED: storage across reload, real competitor apps, accessibility with assistive technology.

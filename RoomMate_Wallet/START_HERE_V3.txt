@@ -1,0 +1,7 @@
+RoomMate Wallet v3
+
+Open Open_RoomMate_Wallet.html in Chrome or Edge (no installation).
+For editing: website/index.html, style.css, app.js.
+For serving: open website in VS Code Live Server, or run python -m http.server 8000 inside website and open http://localhost:8000.
+The dashboard has fictional sample records. Settings & help > Clear personal records starts a blank personal ledger. Shared demo records are independent. Reset demo data restores all examples.
+Read Version_3_Upgrade_Notes.md for current features and limitations, and V3_Browser_Test_Results.txt for checks. Earlier PDF documents describe prior iterations. Fill in actual team details and perform direct competitor tests before submission.

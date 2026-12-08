@@ -1,0 +1,11 @@
+ROOMMATE WALLET V5.0 | Interaction Design | ZS 2026/27
+
+QUICK DEMO: open Open_RoomMate_Wallet.html in Chrome or Edge. No install or accounts required for local features. Demo data is fictional. Use the MORE TOOLS sidebar and Wallet Chat button. On mobile, open Menu.
+
+FULL VERSION: install Node.js 18+ (22 recommended). In a terminal in this folder run:
+  node server.mjs
+Open http://localhost:8787 in your browser. The server listens only on 127.0.0.1. No npm dependencies needed. Use the source folder website/ in VS Code. Installation as a PWA requires localhost or HTTPS and compatible browser. The service worker caches the local app shell, not external services.
+
+Read Version_5_Project_Guide.pdf and Version_5_Upgrade_Notes.md for use cases, setup and limitations. Original V1 report and V2–V4 supplements are retained as history; V5 is the latest implementation.
+
+Real AI and Firebase require your own credentials and setup. Do not put an OpenAI API key in HTML or app.js. No real bank transfers. No credentials included. Local data is not isolated by login: reset demo data before another person uses this browser. Switching between file and localhost creates a different browser storage origin; previous data may not carry over automatically. Direct competitor usability tests and real integration testing still need completion. Add actual team details before submission.

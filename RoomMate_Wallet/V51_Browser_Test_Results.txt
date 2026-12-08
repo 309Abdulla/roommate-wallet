@@ -1,0 +1,25 @@
+demo Financial overview
+partial repayment PASS
+overpayment blocked PASS
+reverse PASS
+full repayment and undo PASS
+profile persistence PASS
+work Your purchase goal
+20 000,00 CZK
+
+Still to save
+
+Work hours
+100 h
+Full shifts
+13
+Weeks
+2.5
+
+Assumes a constant take-home wage and savings rate.
+work defaults validation PASS
+all pages render PASS 26
+errors []
+mobile gate PASS
+
+Method: Chromium isolated set_content with a simulated localStorage object; saved JSON was reused in a new browser document. Direct localhost navigation was blocked by environment policy (ERR_BLOCKED_BY_ADMINISTRATOR). This verifies code serialization/reinitialization, not actual localStorage behavior across a real reload. All 26 pages rendered; not a full regression test. Firebase Auth, Firestore rules, cloud sync, real chat, PWA install, voice, image OCR and AI remain unverified. Server HTTP response was checked with curl. No live credentials used.

@@ -1,0 +1,8 @@
+Custom split rejects mismatch; valid shares save; net balances sum to zero.
+Budget save and overspending warning passed.
+Monthly reports and CSV download passed.
+Recurring bill posts once per calendar month.
+Add member and dark theme passed.
+Reports mobile viewport: no horizontal overflow.
+
+Testing was performed using injected HTML in Chromium; direct file/localhost navigation was blocked. Actual reload persistence is unverified.
