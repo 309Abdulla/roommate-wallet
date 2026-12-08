@@ -1,5 +1,6 @@
-
 # 🏠 RoomMate Wallet
+
+**🌐 Live Demo:** [Open RoomMate Wallet](https://roommatewallet-web.web.app/)
 
 ### Smart Personal Finance & Shared Household Management
 
